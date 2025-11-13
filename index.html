@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miku Hub</title>
+<style>
+     @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+  body {
+
+    background: url('Mikubg.png') no-repeat center center fixed;
+    font-family: 'Press Start 2P', cursive;
+    color: #18dbd2;
+    text-align: left;
+    padding-left: 15px;
+ 
+  }
+
+  title, h1 {
+    color: #18dbd2;
+    text-shadow: 2px 2px #fff;
+  }
+
+  p {
+    font-size: 11px;
+    color: #ffffff;
+    padding: 5px;
+    padding-left: 15px;
+
+  }
+
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    justify-items: center;
+    margin: 40px;
+  }
+
+  .icon-button {
+    background-color: #9fffea;
+    border: 3px solid #39b3a6;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    width: 200px;
+    height: 160px;  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.15s;
+    box-shadow: 3px 3px 0 #39b3a6;
+  }
+
+  .icon-button:hover {
+    background-color: #c9fff3;
+    transform: scale(1.05);
+  }
+
+  .icon-button img {
+    width: 90px;
+    height: 90px;
+    image-rendering: pixelated;
+  }
+
+  .icon-label {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+
+  }
+
+  .modal-content {
+    background-color: #bdfdf0;
+    border: 4px solid #3dbcb4;
+    padding: 20px;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 400px;
+    text-align: left;
+    color: #04302b;
+    font-size: 10px;
+    box-shadow: 5px 5px 0 #3dbcb4;
+  }
+
+  input, button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    margin-top: 10px;
+    padding: 5px;
+    border: 2px solid #39b3a6;
+    border-radius: 5px;
+    background-color: #ffffff;
+  }
+
+  button {
+    background-color: #5ce6c5;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #39b3a6;
+    color: white;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8px;
+  }
+
+  th, td {
+    border: 1px solid #39b3a6;
+    padding: 5px;
+    text-align: center;
+  }
+
+  .close {
+    float: right;
+    cursor: pointer;
+    color: #085351;
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .menu { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+    <audio id="bgm" src="Mikumiku8bit.mp3" autoplay loop></audio>
+
+<h1>MikuHub</h1>
+<p>Welcome to a CS1A Web Page project of Remuwel E. Balmori Jr...</p>
+
+
+<div class="menu">
+  <div class="icon-button" onclick="openModal('conversionModal')">
+    <img src="convert.png" alt="Conversion">
+    <div class="icon-label">Conversion</div>
+  </div>
+
+  <div class="icon-button" onclick="openModal('taxModal')">
+    <img src="coin.png" alt="Tax">
+    <div class="icon-label">Income Tax</div>
+  </div>
+
+  <div class="icon-button" onclick="openModal('loopingModal')">
+    <img src="loop.png" alt="Loops">
+    <div class="icon-label">Looping</div>
+  </div>
+
+  <div class="icon-button" onclick="openModal('payrollModal')">
+    <img src="pay.png" alt="Payroll">
+    <div class="icon-label">Payroll</div>
+  </div>
+</div>
+
+
+<div id="conversionModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('conversionModal')">&times;</span>
+    <h2>Conversion Calculator</h2>
+    <label>Value: <input type="number" id="convValue"></label>
+    <select id="convType">
+      <option value="ftoc">Fahrenheit → Celsius</option>
+      <option value="ctof">Celsius → Fahrenheit</option>
+      <option value="mtof">Meters → Feet</option>
+      <option value="ftom">Feet → Meters</option>
+    </select>
+    <button onclick="convert()">Convert</button>
+    <p id="convResult"></p>
+  </div>
+</div>
+
+
+<div id="taxModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('taxModal')">&times;</span>
+    <h2>Income Tax Calculator</h2>
+    <label>Taxable Income: <input type="number" id="income"></label>
+    <button onclick="calcTax()">Compute</button>
+    <p id="taxResult"></p>
+  </div>
+</div>
+
+
+<div id="loopingModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('loopingModal')">&times;</span>
+    <h2>Looping Calculations</h2>
+    <label>Enter n: <input type="number" id="numN"></label><br>
+    <button onclick="calcFactorial()">Factorial</button>
+    <button onclick="calcSum()">Sum</button>
+    <button onclick="calcAverage()">Average</button>
+    <p id="loopResult"></p>
+  </div>
+</div>
+
+
+<div id="payrollModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('payrollModal')">&times;</span>
+    <h2>Payroll System</h2>
+    <label>Employee Name: <input id="empName"></label><br>
+    <label>Days Worked: <input type="number" id="daysWorked"></label><br>
+    <label>Daily Rate: <input type="number" id="dailyRate"></label><br>
+    <label>Deduction: <input type="number" id="deduct"></label><br>
+    <button onclick="addEmployee()">Add Employee</button>
+    <button onclick="deleteEmployee()">Delete Employee</button>
+
+    <table id="payTable">
+      <tr>
+        <th>No.</th><th>Name</th><th>Days</th><th>Rate</th><th>Gross</th><th>Deduction</th><th>Net</th>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+
+  function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+  function convert() {
+    const value = parseFloat(document.getElementById("convValue").value);
+    const type = document.getElementById("convType").value;
+    let result;
+
+    switch (type) {
+      case "ftoc": result = (value - 32) * 5/9 + " °C"; break;
+      case "ctof": result = (value * 9/5) + 32 + " °F"; break;
+      case "mtof": result = value * 3.28084 + " ft"; break;
+      case "ftom": result = value / 3.28084 + " m"; break;
+    }
+    document.getElementById("convResult").textContent = "Result: " + result;
+  }
+
+  function calcTax() {
+    const income = parseFloat(document.getElementById("income").value);
+    let tax = 0;
+
+    if (income <= 250000) tax = 0;
+    else if (income <= 400000) tax = (income - 250000) * 0.20;
+    else if (income <= 800000) tax = 30000 + (income - 400000) * 0.25;
+    else if (income <= 2000000) tax = 130000 + (income - 800000) * 0.30;
+    else if (income <= 8000000) tax = 490000 + (income - 2000000) * 0.32;
+    else tax = 2410000 + (income - 8000000) * 0.35;
+
+    document.getElementById("taxResult").textContent = "Income Tax: ₱" + tax.toFixed(2);
+  }
+
+  function calcFactorial() {
+    let n = parseInt(document.getElementById("numN").value);
+    let result = 1, i = 1;
+    while (i <= n) { result *= i; i++; }
+    document.getElementById("loopResult").textContent = "Factorial: " + result;
+  }
+
+  function calcSum() {
+    let n = parseInt(document.getElementById("numN").value);
+    let sum = 0, i = 1;
+    do { sum += i; i++; } while (i <= n);
+    document.getElementById("loopResult").textContent = "Sum: " + sum;
+  }
+
+  function calcAverage() {
+    let n = parseInt(document.getElementById("numN").value);
+    let total = 0;
+    for (let i = 1; i <= n; i++) total += i;
+    document.getElementById("loopResult").textContent = "Average: " + (total/n);
+  }
+
+  let employees = [];
+
+  function addEmployee() {
+    const name = document.getElementById("empName").value;
+    const days = parseFloat(document.getElementById("daysWorked").value);
+    const rate = parseFloat(document.getElementById("dailyRate").value);
+    const deduct = parseFloat(document.getElementById("deduct").value);
+
+    const gross = days * rate;
+    const net = gross - deduct;
+
+    employees.push({ name, days, rate, gross, deduct, net });
+    updateTable();
+  }
+
+  function deleteEmployee() {
+    const line = prompt("Enter line number to delete:");
+    if (line && employees[line - 1]) {
+      employees.splice(line - 1, 1);
+      updateTable();
+    }
+  }
+
+  function updateTable() {
+    const table = document.getElementById("payTable");
+    table.innerHTML = `
+      <tr><th>No.</th><th>Name</th><th>Days</th><th>Rate</th><th>Gross</th><th>Deduction</th><th>Net</th></tr>
+    `;
+    employees.forEach((emp, i) => {
+      const row = `<tr>
+        <td>${i + 1}</td><td>${emp.name}</td><td>${emp.days}</td><td>${emp.rate}</td>
+        <td>${emp.gross}</td><td>${emp.deduct}</td><td>${emp.net}</td>
+      </tr>`;
+      table.innerHTML += row;
+    });
+  }
+
+
+ window.addEventListener('DOMContentLoaded', () => {
+  const bgm = document.getElementById('bgm');
+  bgm.volume = 0;
+
+  const fadeIn = () => {
+    let volume = 0;
+    const interval = setInterval(() => {
+      if (volume < 0.01) {
+        volume += 0.01;
+        bgm.volume = volume;
+      } else {
+        clearInterval(interval);
+      }
+    }, 200);
+  };
+
+  document.body.addEventListener('click', () => {
+    if (bgm.paused) {
+      bgm.play();
+      fadeIn();
+    }
+  }, { once: true });
+});
+
+
+
+</script>
+</body>
+</html>
